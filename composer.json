@@ -1,0 +1,51 @@
+{
+    "name": "naresh-landam/documind-ai",
+    "description": "AI Document Intelligence Platform — Laravel 11 + React 18 + RAG + pgvector",
+    "keywords": ["laravel", "react", "openai", "rag", "pgvector", "ai"],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.0",
+        "laravel/sanctum": "^4.0",
+        "laravel/horizon": "^5.24",
+        "laravel/telescope": "^5.0",
+        "openai-php/laravel": "^0.10.0",
+        "phpoffice/phpword": "^1.2"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "laravel/pint": "^1.15",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-install-cmd": ["@php artisan key:generate --ansi"],
+        "pint": "vendor/bin/pint",
+        "test": "php artisan test",
+        "test-coverage": "php artisan test --coverage --min=80"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
